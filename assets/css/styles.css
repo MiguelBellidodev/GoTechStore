@@ -1047,7 +1047,9 @@ textarea {
 }
 
 .footer-brand img {
-  width: 148px;
+  width: 150px;
+  height: auto;
+  display: block;
   margin-bottom: 16px;
 }
 
