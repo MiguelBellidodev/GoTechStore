@@ -1,127 +1,53 @@
-# GoTech
+# GoTech Store
 
-GoTech es una landing page de e-commerce enfocada en tecnología gamer y productos premium. La tienda presenta una experiencia moderna, responsive y con carrito de compras funcional, navegación móvil, catálogo dinámico y validación de formulario de contacto.
+E-commerce de tecnología gamer con checkout por WhatsApp. El cliente arma el
+carrito, completa sus datos y el pedido se envía como mensaje listo al número de
+la tienda, con número de pedido, código de seguimiento y link de pago.
 
-## Descripción del proyecto
+Sitio estático: HTML, CSS y JavaScript (módulos nativos). No necesita build ni
+dependencias.
 
-Este proyecto fue desarrollado como una tienda online de productos tecnológicos con un enfoque premium y gamer. La aplicación permite:
+## Ejecutarlo
 
-- navegar por una landing page con secciones principales
-- explorar productos renderizados dinámicamente desde JavaScript
-- filtrar por categorías
-- agregar productos al carrito
-- persistir la información del carrito en localStorage
-- validar el formulario de contacto
-- visualizar un diseño responsive en móviles, tablets y desktop
-
-## Tecnologías utilizadas
-
-- HTML5
-- CSS3
-- JavaScript ES6
-- LocalStorage
-- Fetch para cargar datos JSON
-
-## Estructura del proyecto
-
-```bash
-ProyectoJS/
-├── assets/
-│   ├── css/
-│   │   ├── includes/
-│   │   ├── utils/
-│   │   └── main.css
-│   ├── img/
-│   └── js/
-│       ├── helpers/
-│       ├── modules/
-│       └── app.js
-├── data/
-│   └── productos.json
-├── index.html
-├── README.md
-└── .gitignore
+```sh
+npx serve .
+# o
+python -m http.server 5173
 ```
 
-## Funcionalidades principales
+Abrir `http://127.0.0.1:5173`. Hace falta un servidor porque el JS usa módulos
+ES y `localStorage`.
 
-### Hero y landing page
+## Dónde se cambia cada cosa
 
-- Banner principal con propuesta de valor
-- Diseño atractivo y enfocado en productos tecnológicos
+| Archivo | Contenido |
+| --- | --- |
+| `assets/js/config.js` | Número de WhatsApp, costo y mínimo de envío gratis, link de Mercado Pago y alias. |
+| `assets/js/data/products.js` | Catálogo: nombre, precio, precio anterior, categoría, fotos, stock y especificaciones. |
+| `assets/js/lib/whatsapp.js` | Formato exacto del mensaje que recibe la tienda. |
+| `assets/css/styles.css` | Diseño, tokens de color y responsive. |
 
-### About Us
+Después de cambiar el catálogo no hay que recompilar nada: recargá la página.
 
-- Sección de presentación de la marca
-- Mensaje premium y orientado a la tecnología
+## Flujo de compra
 
-### Catálogo de productos
+1. Catálogo con búsqueda, filtros por categoría, orden por precio y descuento, y vista rápida.
+2. Carrito lateral con cantidades, barra de envío gratis y persistencia en `localStorage`.
+3. Checkout con validación de nombre, teléfono, dirección, barrio y ciudad.
+4. Al confirmar se genera el pedido (`GT-AAMMDD-XXXX` + código de seguimiento) y se abre WhatsApp con el mensaje completo para el número configurado.
+5. Se guarda el último pedido en `localStorage` y queda disponible un botón para copiar el resumen.
 
-- Rendereado desde JavaScript
-- Filtros por categorías
-- Visualización de productos con imagen, precio y acción de compra
+## Estructura
 
-### Carrito de compras
-
-- Agregar productos
-- Aumentar o reducir cantidades
-- Eliminar productos
-- Persistencia con localStorage
-
-### Contacto
-
-- Formulario con validación de nombre, email y mensaje
-- Feedback visual para cada campo
-- Mensaje de éxito al completar correctamente
-
-## Cómo ejecutar el proyecto
-
-1. Cloná el repositorio:
-
-```bash
-git clone <url-del-repositorio>
 ```
-
-2. Entrá en la carpeta del proyecto:
-
-```bash
-cd ProyectoJS
+index.html
+assets/
+├── css/styles.css
+├── img/                  logos, favicon y fotos de productos
+└── js/
+    ├── app.js            punto de entrada
+    ├── config.js         datos de la tienda
+    ├── data/products.js  catálogo
+    ├── lib/              formato, carrito, mensaje de WhatsApp y helpers de DOM
+    └── ui/               catálogo, carrito y checkout
 ```
-
-3. Abrí el archivo `index.html` en tu navegador.
-
-Si querés una versión más dinámica, podés levantar un servidor local mediante VS Code Live Server o Python:
-
-```bash
-python -m http.server 8000
-```
-
-Y luego abrir:
-
-```bash
-http://localhost:8000
-```
-
-## Objetivo del proyecto
-
-Este proyecto busca demostrar habilidades en:
-
-- maquetado web responsive
-- JavaScript modular
-- manipulación del DOM
-- consumo de datos JSON
-- persistencia de información con localStorage
-- lógica de e-commerce básica
-- validación de formularios
-
-## Autor
-
-Proyecto desarrollado por GoTech.
-
-## Estado
-
-En desarrollo activo.
-
-## Licencia
-
-Este proyecto se distribuye con fines educativos y de portfolio.
